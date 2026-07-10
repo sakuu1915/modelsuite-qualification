@@ -18,15 +18,14 @@ const CreateTaskModal = ({ onClose, onCreated }) => {
     dueDate: "",
   });
   const [talents, setTalents] = useState([]);
-  const [loadingTalents, setLoadingTalents] = useState(false);
-  useEffect(() => {
-    setLoadingTalents(true);
+  const [loadingTalents, setLoadingTalents] = useState(true);
 
-    fetchTalents()
-      .then(({ data }) => setTalents(data))
-      .catch(() => alert("Failed to load talents"))
-      .finally(() => setLoadingTalents(false));
-  }, []);
+useEffect(() => {
+  fetchTalents()
+    .then(({ data }) => setTalents(data))
+    .catch(() => alert("Failed to load talents"))
+    .finally(() => setLoadingTalents(false));
+}, []);
   const handleChange = (e) =>
     setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
 
